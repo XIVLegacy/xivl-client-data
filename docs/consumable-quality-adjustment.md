@@ -48,5 +48,6 @@ The export is build `2012.09.19.0001`.
 | `csv/equipment.csv` | `acb958ef75422726f84de5a087b5f335ebe148aa5c3c754e7f8b8e26f6084b9b` |
 | `csv/xtx_text_paramName.csv` | `aebca8a881055ecf060a03347300a3107294951b8d11f7b0c2eaf5ba4d60c0ba` |
 
-The helper is `item/itembaseclass_common.lua` lines 1795-1919, SHA-256
-`7620492917230c3e060ed84d3197bf164c234a3ab73e48a0939bc65107f6b7fa`.
+The helper is
+`xivl-client-scripts:lua/scripts/item/itembaseclass_common.lua:1795-1919`,
+SHA-256 `7620492917230c3e060ed84d3197bf164c234a3ab73e48a0939bc65107f6b7fa`.

@@ -32,8 +32,8 @@ The `SQWTDesignCommands.PowerStart` trigger begins a storyboard named
 | Widget | Order | Animated property | From | To | Duration | Begin time | Repeat | AutoReverse |
 | --- | ---: | --- | ---: | ---: | --- | --- | --- | --- |
 | Mining | 1 | `RenderTransform.ScaleX` | 0 | 1 | `0:0:1` | `0:0:0.1` | Forever | True |
-| Mining | 1 | `RenderTransform.ScaleY` | 0 | 1 | `0:0:1` | `0:0:0.1` | Forever | True |
-| Felling | 1 | `RenderTransform.AngleZ` | - | -45 | `0` | - | - | - |
+| Mining | 2 | `RenderTransform.ScaleY` | 0 | 1 | `0:0:1` | `0:0:0.1` | Forever | True |
+| Felling | 1 | `RenderTransform.AngleZ` | - | -45 | `0:0:0` | - | - | - |
 | Felling | 2 | `RenderTransform.AngleZ` | -45 | 45 | `0:0:1.5` | `0:0:0.1` | Forever | True |
 
 `Order` is the declaration order. The mining trigger sets the render origin to
