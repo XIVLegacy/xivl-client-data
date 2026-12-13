@@ -135,6 +135,8 @@ evidence, derived findings, and repository policy.
 - [PlayerParameter form and template declarations](sqwt-player-parameter-structure.md)
 - [Console icon tray window declarations](sqwt-console-icon-tray-window.md)
 - [ActionGauge cast progress declarations](sqwt-action-gauge-structure.md)
+- [Mining and felling power gauge sweep declarations](sqwt-gathering-power-gauge-sweeps.md)
+- [Consumable quality adjustment column](consumable-quality-adjustment.md)
 
 ## Repository policy
 
