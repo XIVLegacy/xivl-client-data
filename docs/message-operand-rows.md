@@ -8,6 +8,8 @@ server producer, its runtime argument type or an observed rendered message.
 | Bank and row | Static expression or meaning | Source column |
 | --- | --- | --- |
 | worldMaster 30604 | Command-removal text looks up `xtx/command` using formatting argument 2. It does not render an action slot. | English 1 |
+| worldMaster 50001 | Looks up an `xtx/displayName` label. The row id comes from the `guildleve` row given by formatting argument 1, at column 59, 60, 61 or 62 as formatting argument 2 is 1, 2, 3 or 4. | Japanese, English, German, French and Chinese expressions |
+| worldMaster 50002 | The same selection over `xtx/itemName`, with `guildleve` columns 55, 56, 57 and 58. | Japanese, English, German, French and Chinese expressions |
 | worldMaster 50141 | Remaining leve allowances, using formatting argument 1 for the count and singular/plural selection. | English 1, physical line 1877 |
 | worldMaster 34102 | Countdown using formatting argument 1 for seconds and argument 2 to select Logging out, Returning or Teleporting. | English 1, physical line 1300 |
 | man2u0 176 | A proximity refusal for fixed item 11000081. | English 1 |

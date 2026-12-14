@@ -52,18 +52,36 @@ currency prices. `populaceShopMateriaRemover.csv` is localized service
 dialogue and has no item catalog. Neither surface is evidence-cleared by the
 1,804-row result.
 
-### Chocobo rental fee - not confirmed
+### Chocobo rental fee and duration text
 
-`populaceChocoboLender.csv` has five string columns. Its dialogue contains
-runtime number macros for a fee and duration, but no numeric fee field.
+The `populaceChocoboLender` sheet states a rental fee of 800 gil and a duration
+of 10 minutes as integer literals inside its dialogue number controls.
+
+| Row | Role | Columns with both literals | Other column |
+| ---: | --- | --- | --- |
+| 109 | Rental menu option | Japanese, English, German, French | The Chinese cell is empty |
+| 11 | Rental confirmation | Japanese, German, French, Chinese | The English cell has no number control |
+
+Both literals sit in token `0x20`, the number control. An integer expression
+with a lead below `0xD0` has the value `lead - 1`, which gives 10. A lead of
+`0xF2` takes the next two bytes as a big-endian value, which gives 800. The
+expression grammar is in
+`xivl-tools:docs/formats/ssd-sheet.md#rich-string-read-and-text-export-contract`.
+The gil balance that row 11 also shows is different. Its `0x22` token reads
+supplied argument 2 through selector `0xE8`.
+
+`xivl extract` over the 1.23b install reproduces
+`csv/populaceChocoboLender.csv` with the SHA-256 recorded in
+[tables.json](../manifests/tables.json). Its sheet definition is resource
+`0x03A21DB4` in the [sheet inventory](../manifests/sheet_inventory.csv).
+
 `shopBase.csv` has only two labeled numeric columns after the row id: the
 inclusive start and end keys of a `shopItem` range. It has no row or column
 that owns a chocobo rental fee, and no field equal to 800. Occurrences of the
 digits `800` inside range keys such as 1008001 are not fee evidence.
 
-The retail client-data corpus therefore neither confirms 800 gil nor supports
-a corrected fee. The hardcoded 800-gil value remains unevidenced pending a
-labeled numeric source outside these sheets.
+The literals are what the client displays. They do not show what a server
+deducts or how long it keeps a rental active.
 
 ## Per-shop counts
 
