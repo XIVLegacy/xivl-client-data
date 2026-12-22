@@ -58,6 +58,7 @@ evidence, derived findings, and repository policy.
 - [Materia sheet rows and instructional text](materia.md)
 - [Retail inventory cross-check](inventory-cross-check.md)
 - [Command battle parameters](command-battle-params.md)
+- [Weapon and armor stat columns](weapon-and-armor-stat-columns.md)
 - [Grand Company rank name selection](gc-rank-name-variants.md)
 - [Guildleve objective columns](guildleve-objective-columns.md)
 - [Market item sheet columns](market-item-columns.md)
