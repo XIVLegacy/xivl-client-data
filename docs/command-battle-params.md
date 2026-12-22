@@ -77,8 +77,8 @@ the base class. HP cost exists only where a subclass overrides it.
 | 64 | range | `getRange` :678 |
 | 65 | best range | `getBestRange` :689 |
 | 66 | minimum range | `getMinimumRange` :700 |
-| 67 | effect range (AoE radius) | `getEffectRange` :711 |
-| 68 | target life-state gate | `processCanCommandForChangeActorStat` :244 |
+| 67 | effect range | `getEffectRange` :711 |
+| 68 | [actor state change gate](command-target-and-range-columns.md#column-68) | `processCanCommandForChangeActorStat` :244 |
 | 75 | action-gauge cost | `getActionGaugeCost` :2089 |
 | 82 | recast-separates-hands flag | `isRecastSeparationHands` :2170 |
 | 108 | damage attribute (enum) | `getCommandDamageAttribute` :1884 |
