@@ -137,6 +137,14 @@ then applies the high/low-level fudge factors. The defaults are 0.7 high and
 is `< 0` the param is flat and the raw base is used directly
 (`getCommandParamNLevelAdjustGrow` returns nil, e.g. :1514).
 
+### Aim relation columns
+
+The derived `aim_self`, `aim_ally` and `aim_enemy` fields are the raw
+`gameCommand` columns 137, 138 and 139. They are effective only for classes that
+inherit `BattleCommandBaseClass.canAimForRelation`. Meanings, distributions and
+target-control modes are in
+[Command target and range columns](command-target-and-range-columns.md).
+
 ## 3. What is actually populated in extraction 2012.09.19.0001
 
 The four-param schema exists in the getters, but the data is sparse:

@@ -50,7 +50,11 @@ step, native grow tables, and the 5-way command type). English/Japanese command
 descriptions and all four raw base/grow/compatibility/TP parameter groups are
 retained for formula research and agent queries. The
 `compatibility_percent_by_skill` field projects the selected compatibility
-matrix row as ordered raw integer percentages for skill ids 1-44.
+matrix row as ordered raw integer percentages for skill ids 1-44. The
+`aim_self`, `aim_ally` and `aim_enemy` fields are the raw Boolean
+`gameCommand` columns 137-139. Only classes that inherit
+`BattleCommandBaseClass.canAimForRelation` read them. See
+`docs/command-battle-params.md`.
 
 Regenerate: `python tools/build_command_battle_params.py`. Verify without
 writing: `python tools/build_command_battle_params.py --check`.

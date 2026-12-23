@@ -104,6 +104,9 @@ HEADER = [
     "effect_block_raw",
     "lua_class_path",
     "compatibility_percent_by_skill",
+    "aim_self",
+    "aim_ally",
+    "aim_enemy",
 ]
 
 
@@ -273,6 +276,11 @@ def render(csv_dir: Path, class_paths: Path = CLASS_PATHS) -> tuple[str, int]:
                 )
                 if compatibility_key != ""
                 else "",
+                # Raw columns. Only classes that inherit
+                # BattleCommandBaseClass.canAimForRelation read them.
+                get(g, 137),
+                get(g, 138),
+                get(g, 139),
             ]
         )
     return output.getvalue(), len(gc)
