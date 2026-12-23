@@ -49,7 +49,7 @@ def main() -> None:
         )
         write_sheet(
             root / "gameCommand.csv",
-            121,
+            140,
             [
                 (
                     20,
@@ -80,6 +80,9 @@ def main() -> None:
                         109: "1",
                         110: "5",
                         111: "0",
+                        137: "true",
+                        138: "false",
+                        139: "maybe",
                     },
                 ),
                 (10, {84: "100"}),
@@ -149,6 +152,11 @@ def main() -> None:
             "2",
         ]
         assert fire["effect_block_raw"].startswith("84=950")
+        assert [fire[f"aim_{name}"] for name in ("self", "ally", "enemy")] == [
+            "true",
+            "false",
+            "maybe",
+        ]
         assert fire["compatibility_percent_by_skill"] == ";".join(
             f"{skill_id}={39 + skill_id}" for skill_id in range(1, 45)
         )

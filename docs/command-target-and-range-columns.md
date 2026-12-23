@@ -31,6 +31,10 @@ meanings are inferred from the script's mode filters.
 A row whose class overrides `canAimForRelation`, or does not derive from
 `BattleCommandBaseClass`, does not take its flags from these columns.
 
+[`command_battle_params.csv`](../derived/command_battle_params.csv) carries the
+raw values for every row as `aim_self`, `aim_ally` and `aim_enemy`, in column
+order. "Ally" there is the player side and "enemy" is outside it.
+
 ## Resulting target-control modes
 
 Only magic and ability classes can leave mode 0. The counts below join each
