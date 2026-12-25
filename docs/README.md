@@ -74,6 +74,7 @@ evidence, derived findings, and repository policy.
 - [Craft progress form declarations](craft-progress-form.md)
 - [Craft progress command name and help](craft-progress-command-text.md)
 - [Craft recipe form declarations](craft-recipe-form.md)
+- [EquipParam columns](equip-param-columns.md)
 - [EXP popup form declarations](exp-popup-form.md)
 - [Mouse-enter trigger and drag census](sqwt-hover-and-drag-census.md)
 - [Window Hiding trigger census](sqwt-window-hiding-census.md)
