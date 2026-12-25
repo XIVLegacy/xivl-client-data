@@ -61,7 +61,7 @@ source identities and evidence qualifications in their owning metadata.
 | `_zoneParam.csv` | 111 | Zone parameter table. |
 | `_region.csv` | 61 | Region grouping. |
 | `_layout.csv` | 173 | Map and layout descriptors. |
-| `_movie.csv` | 22 | Cutscene movie catalog. |
+| `_movie.csv` | 22 | Subtitles and times of the title screen movie. See [movie subtitle columns](movie-subtitle-columns.md). |
 | `_staffroll.csv` | small | Credits and staff list. |
 | `_group.csv` | 38 | Grouping metadata. |
 | `_boot_error_type.csv` | 57 | Boot error type values with no text column. See [boot select and error rows](boot-select-and-error-rows.md#error-type-and-error-text-sheets). |
