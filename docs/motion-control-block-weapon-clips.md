@@ -24,7 +24,9 @@ control block is a bank entry that starts with `SEDB` `MCB` NUL. Its entry
 name is a backslash path whose last component is the motion name.
 
 All 995 files under `client/chara/pc/c001/act` were read. They hold 1829
-control blocks and every one parsed with the framing below. No block bytes
+control blocks and every one parsed with the framing below. Another 680 blocks
+lie in resource directories nested inside bank entries. They are not in the
+1829 and hold no `RaptureWeaponAutoConstClip` record. No block bytes
 are reproduced here.
 
 ## Block framing
@@ -45,13 +47,31 @@ The children of `motionC` start at its `+0x18`. They are `@ATT`, `@CPT`,
 
 | Chunk | Content |
 | --- | --- |
-| `@CPT` | u16 entry count at `+6`, 4-byte entries from `+8`: a u16 index into the `String` names and one more u16 |
+| `@CPT` | u16 entry count at `+6`, 4-byte entries from `+8`: a u16 index into the `String` names, a u8 class revision and one zero byte |
 | `String` | u16 offsets from `+0x18`, relative to that offset table, each to a NUL-terminated name |
-| `@BLK` | u32 length in ticks at `+0x0C`, u32 record count at `+0x10`, records from `+0x18` |
+| `@BLK` | u32 length in ticks at `+0x0C`, u16 record count at `+0x10`, records from `+0x18` |
 
-Record header, 16 bytes: u16 record size, u16 class ordinal (an index into
-the `@CPT` entries), u32 start tick, two u16, one u32. The payload follows.
-The class name of a record is the `String` name its `@CPT` entry indexes.
+Record header, 16 bytes. The payload follows.
+
+| Record offset | Width | Content |
+| --- | --- | --- |
+| `+0x00` | s16 | Record size |
+| `+0x02` | u8 | Class ordinal, an index into the `@CPT` entries |
+| `+0x03` | u8 | Actor ordinal, 0 in every record |
+| `+0x04` | s32 | Start tick, compared as a signed value |
+| `+0x08` | s16 | Track index into the `@TRK` records, tested before a clip begins, 2 or 3 |
+| `+0x0A` | u8 | Not interpreted, 150 or 160 |
+| `+0x0B` | u8 | Flag bits, 0 in every record |
+| `+0x0C` | s16 | Index of the record in the block, from 0 |
+| `+0x0E` | 2 bytes | Zero in every record |
+
+The class name of a record is the `String` name its `@CPT` entry indexes. The
+client reads of these fields are in
+`xivl-decomp:docs/resource/acb-mcb-container-layouts.md`, "Block and clip
+records", and `xivl-decomp:docs/resource/cut-scheduler-clip-payloads.md`,
+"Record header words". The track test is in
+`xivl-decomp:docs/resource/cut-track-gate-random-and-register-clips.md`, "Begin
+gate".
 
 Record sizes by class across the 1829 blocks: `MotionCommandClip` 16,
 `RaptureWeaponAutoConstClip` 24, `RaptureWeaponAutoScaleClip` 28,
@@ -173,7 +193,7 @@ record order:
 
 ## Limits
 
-- The two u16 fields and the u32 of the record header were not interpreted.
+- The meaning of record byte `+0x0A` was not established.
 - The payloads of `RaptureWeaponAutoScaleClip` and
   `RaptureWeaponAnimationClip` were not decoded.
 - Only the c001 tree was read.
