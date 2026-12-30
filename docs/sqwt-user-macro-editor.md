@@ -1,9 +1,9 @@
-# User macro editor tab and title declarations
+# User macro editor and icon chooser declarations
 
 These are `client_extraction` findings from the standard HD
 `client/sqwt/widget/UserMacroEditWidget.form` of retail build
-`2012.09.19.0001`. The root is `Window_UserMacroEditWidget`. The SD form and
-the icon-list child are outside this finding.
+`2012.09.19.0001`. The root is `Window_UserMacroEditWidget`. The icon chooser
+section identifies its own HD input. The SD forms are outside these findings.
 
 ## Source identity and reproduction
 
@@ -57,6 +57,45 @@ Their root declares `FontSize=13`, `FontStyle=Normal` and `FontEdge=True`.
 No intervening ancestor declares those font attributes. The Copy field has
 an ancestor Grid with `Visibility=Collapsed`. These facts do not establish
 effective inherited values, current visibility or computed geometry.
+
+## Icon chooser pager declarations
+
+The HD `widget/UserMacroIconListWidget.form` has root
+`Window_UserMacroIconListWidget`. Its merged dictionaries are
+`common/WINBasis.tpl` and `widget/UserMacroIconListWidget.tpl`.
+
+| Input | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `widget/UserMacroIconListWidget.form` | 10021 | `b8efa916922486c3cf83b5b1c7061c65bb6f39c3397a4f123abc408686b5588c` |
+| Exact decoded XML | 10013 | `00bb1943217021b0d7aa25e88882f7d70126370c4143f2ac3368eba58c5c76a3` |
+
+Apply the same extraction, verification, and XML parsing steps to this file.
+The extraction manifest also identifies `xivl` version `0.1.0` with
+`commit: null`.
+
+| Button name | `SqwtStyle` | `PadBinding.PadAction` | `KeyBinding.Key` |
+| --- | --- | --- | --- |
+| `Button_Left` | `BTN_basis_previous` | `LLeft` | `Left` |
+| `Button_Right` | `BTN_basis_next` | `LRight` | `Right` |
+
+Each pager button has `Command=UILuaCommands.Operate` and `Anchor=None`.
+Its sole child is an attribute-free `Button.InputBindings` containing the
+listed `PadBinding` followed by the listed `KeyBinding`. Both are leaves
+with `Command=UILuaCommands.Operate`, `IsRepeat=True`, and their respective
+gesture attribute. The buttons have no Content attribute or visual child.
+
+The same Grid holds `TextBlock_PageNumber`, `TextBlock_Slash`, and
+`TextBlock_PageMax` in columns 1 through 3. All three declare
+`SqwtStyle=TBL_null`, `FontStyle=Italic`, `FontStretch=Auto`,
+`IsTabStop=False`, and `IsHitTestVisible=False`. The slash has `Text=@227` and
+width 8. Both number fields omit Text and have width 28.
+
+There are 25 icon buttons, `Button_Icon_1` through `Button_Icon_25`, each
+selecting `ControlTemplate_Button_Icon` and declaring `SqwtStyle=BTN_null`
+and `Command=UILuaCommands.Operate`. `Button_Close` declares `Content=@1318`
+and the same command. These declarations establish the form shape. Page
+population, gesture dispatch, icon choice, and close behavior depend on
+the consumers.
 
 ## Boundary
 

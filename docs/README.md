@@ -80,7 +80,7 @@ evidence, derived findings, and repository policy.
 - [Window Hiding trigger census](sqwt-window-hiding-census.md)
 - [QuestDetailWidget scroll input bindings](sqwt-quest-detail-scroll-bindings.md)
 - [Root windows with an empty MinWidth](sqwt-empty-root-minwidth.md)
-- [User macro editor tab and title declarations](sqwt-user-macro-editor.md)
+- [User macro editor and icon chooser declarations](sqwt-user-macro-editor.md)
 - [Help attribute census](sqwt-help-attribute-census.md)
 - [Character creation vertically scaled borders](sqwt-character-creation-scaled-border.md)
 - [ItemListWidget help declarations](item-list-widget-help-declarations.md)
