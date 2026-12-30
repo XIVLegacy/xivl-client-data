@@ -58,6 +58,30 @@ No intervening ancestor declares those font attributes. The Copy field has
 an ancestor Grid with `Visibility=Collapsed`. These facts do not establish
 effective inherited values, current visibility or computed geometry.
 
+## Icon title bounds
+
+The HD macro editor merges `widget/UserMacroEditWidget.tpl`. Its declared
+`Button_SelectedIconDisplay` is 48 by 48 and selects
+`ControlTemplate_Button_SelectedIconDisplay`. The first Ctrl cell
+`Button_Ctrl_1_1` selects `ControlTemplate_Button_MacroCommand`.
+
+Both Button templates contain a `TextBlock_MacroTitle`. Read the named
+element under each template in the decoded dictionary.
+
+| Template key | Width | Margin | HorizontalAlignment | VerticalAlignment | ClipToBounds |
+| --- | ---: | ---: | --- | --- | --- |
+| `ControlTemplate_Button_MacroCommand` | 36 | 1 | Left | Top | True |
+| `ControlTemplate_Button_SelectedIconDisplay` | 44 | 1 | Left | Top | True |
+
+The template input is 2966 bytes with SHA-256
+`4632303782d71f4775d1f6940af651ac8a5207e6f83144d9e976deba01a87595`.
+The decoded XML is 2958 bytes with SHA-256
+`8d1f9513327ee337ce83f24110be7ccaca6a72d51dee97866d1cee940b9b6514`.
+Replay the same extraction and verification steps against the template
+input. The declarations identify the authored bounds and clip flag.
+The arranged rectangle and the clip applied to a text draw depend on the
+consumer.
+
 ## Icon chooser pager declarations
 
 The HD `widget/UserMacroIconListWidget.form` has root
