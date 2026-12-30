@@ -76,3 +76,27 @@ The attribute spellings alone leave native binding acceptance unresolved.
 minimum width 100. The row binds its enabled state to `@ItemEnable`, its
 icon to `@SkillIcon` and its caption to `@Name`. These declarations cover
 the standard HD form and leave the SD and controller variants unmeasured.
+
+## English parameter captions
+
+`TextBlock_ProductionAbilityTitle` declares the bare reference `@10209`.
+`TextBlock_PropertyTitle` declares `@10210`. Neither reference supplies an
+argument. Both English rows of `xtx/_text_ui` contain a `0x28` sheet token
+naming `xtx/text_paramName`, with row operand `0xE8` applied to argument
+index 1 and literal logical field 1. Use the English block inputs pinned
+in [Parley ability text labels](parley-ability-text-labels.md#selected-english-labels-and-help-wording)
+and inspect logical field 1 in the two rows above. Keep the decoded strings
+private.
+
+The English client-mode definition of `xtx/text_paramName` is definition
+ordinal 1. Its physical columns are both `str`, with logical fields 1 and 5.
+The first block declares start 0 and count 822. Its enable list starts at
+row 1 with count 12 and the first three offset ends are 0, 24 and 48.
+Row 0 has no enabled range or data span. Row 1 has both fields.
+
+| Resource | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Definition `0x0B45007B` | 2430 | `e39883a03796adb53324b3c0117fe4e40affeebb3505b2c2a4556564784debc3` |
+| Data `0x0B45099A` | 2701 | `a29cb3029280f602bf3a0dfd2ae0af529b8c2a436fe4083669349a79802cfc0e` |
+| Enable `0x0B45099B` | 240 | `73ca92367a2676041d675d74b842e51ba82ebd7a9661408cb9de583ab9d347c3` |
+| Row offsets `0x0B45099C` | 3288 | `6a96bc1af87ede91115e5da6c23eb23837ce2b9fde991991488ec957a8ec94e0` |
