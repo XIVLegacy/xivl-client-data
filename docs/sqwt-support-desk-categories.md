@@ -68,3 +68,44 @@ single `LostFocus` event action requests `UILuaCommands.LostFocus`
 without an explicit target or parameter. These declarations describe
 initial inputs and the named event. They leave the live focus and
 submission paths to their consumers.
+
+## Information viewport
+
+The Information child has these `client/sqwt` form identities. Extract
+them using the same SQWT method as the category forms.
+
+| Input | Installed bytes and SHA-256 | Decoded XML bytes and SHA-256 |
+| --- | --- | --- |
+| `widget/SupportDeskInformationWidget.form` | 5106, `6b35b0e197a86139129f9ddee9fd4f5bc746b50acaacb43e8c964a18d5b160d5` | 5098, `a4f10ddd965edb4eb334e0c71ebaada21d184389e15a05dbbb04bd2bd738c9ce` |
+| `widget/SupportDeskInformationWidget.sd.form` | 5098, `9350555c241e9778761b541a8a382adb81314629278762833ed2ad3494bcc16f` | 5090, `e6ab1e4fa71fdba65a27fcebc6df44e8d82396ba46183e7967a75b64a69c141f` |
+| `widget_c/SupportDeskInformationWidget.form` | 5107, `dbb7e722541db00ebc21e9da25405d682e053583501d254150f4b108aee69921` | 5099, `ea8b4fc34d8b963b84e4b5857c7c6fc09976bf742ce05f5b845746e5a0e1f916` |
+
+Each Window and its `LAB_basis_ContentWindow` Label containing
+`ScrollViewer_Content` declare `ConsumedCommand` with
+`RaptureCommands.ForwardCameraOn,RaptureCommands.BackwardCameraOn`.
+The body Label declares `IsHitTestVisible=False` and height 220. Its
+width is 538 in HD and controller and 544 in SD. The ScrollViewer sets
+`VerticalScrollBarVisibility=Auto` and contains `TextBlock_Content`
+with `Text=@3860` and `TextWrapping=Wrap`. The separate header Label
+contains `TextBlock_Header` with no local text.
+
+The footer Grid declares four repeated key bindings targeting
+`ScrollViewer_Content`. PageUp, PageDown, Up and Down request the
+ScrollViewer's PageUp, PageDown, LineUp and LineDown commands,
+respectively. The HD and controller Grids also declare corresponding
+pad bindings on `LUp+RLeft`, `LDown+RLeft`, `LUp` and `LDown`.
+The SD Grid declares only the latter two pad bindings. These are
+authored routes. Actual scroll delivery and consumption are outside
+the extracted declarations.
+
+## Signal trigger declarations
+
+The HD Information form imports `widget/SupportDeskWidget.tpl` and
+selects its `Style_Button_Operate` on `Button_Call`. The HD GM Call
+form selects the same style on `Button_Send`. The style has one
+trigger on `IntData.Value2` with no authored comparison value. The
+trigger's action requests `UILuaCommands.PropertyChanged` without a
+written target or parameter. The HD GM Call form also declares
+`Kind_Maker` as an `SqwtXmlDataMaker` keyed `XmlData_Kind` with XPath
+`/Kind`. These declarations leave normal producer values to the caller.
+[Shipped category and opener script requests](https://github.com/XIVLegacy/xivl-client-scripts/blob/411737e3d65574803a59fb91c9181cf4f49034ab/docs/support-desk-category-handoff.md).
