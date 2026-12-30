@@ -103,3 +103,22 @@ Row 0 has no enabled range or data span. Row 1 has both fields.
 | Data `0x0B45099A` | 2701 | `a29cb3029280f602bf3a0dfd2ae0af529b8c2a436fe4083669349a79802cfc0e` |
 | Enable `0x0B45099B` | 240 | `73ca92367a2676041d675d74b842e51ba82ebd7a9661408cb9de583ab9d347c3` |
 | Row offsets `0x0B45099C` | 3288 | `6a96bc1af87ede91115e5da6c23eb23837ce2b9fde991991488ec957a8ec94e0` |
+
+## Initial battle command icons
+
+The HD form declares 30 `Button_BattleCommand` controls, numbered 1
+through 30. Each selects `ControlTemplate_Button_BattleCommand`. The
+selected template's `IconControl_CommandIcon` is 46 by 46, declares
+`IconDatas=0`, and sits inside a clipped 32 by 32 Border. The distinct
+`IconControl_CommandBase` also declares zero and starts collapsed.
+
+The [native icon resource calculation](https://github.com/XIVLegacy/xivl-decomp/blob/b8685a90a7d66f4b5c742c05d424e17cd8ff04e2/docs/resource/sqwt-icon-control-textures.md#observed-numeric-input-and-resource-resolution)
+resolves zero to `0x1C590000`. The installed `data/1C/59/00/00.DAT` is
+10944 bytes with SHA-256
+`cca17192728876b95650497ed4e98dada34e223b0aeb37781d8af14f49d7abce`.
+The 128 by 128 DXT1 top mip decodes to a red cross with the word
+`Undefined`. Its decoded RGBA SHA-256 is
+`f2f56e5d7a475406a0b73802c76199e9fc9a07304f1d3d7da2807b2fd6073a4c`.
+Use the resource extractor's `--preview-png` option to verify the local
+asset. The declaration and texture identify the initial placeholder.
+The populated action state depends on its runtime input.
