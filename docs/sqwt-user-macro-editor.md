@@ -121,6 +121,30 @@ and the same command. These declarations establish the form shape. Page
 population, gesture dispatch, icon choice, and close behavior depend on
 the consumers.
 
+## Icon chooser cell template
+
+The 25 icon Button declarations are leaves and omit `CommandParameter`.
+Their selected `ControlTemplate_Button_Icon` comes from
+`widget/UserMacroIconListWidget.tpl`.
+
+| Input | Bytes | SHA-256 |
+| --- | --- | --- |
+| `widget/UserMacroIconListWidget.tpl` | 660 | `76db92bf9b56b1f69a50bb1f63efea79f7ecd7993203c0ec1585b8725749c5ff` |
+| Exact decoded XML | 652 | `09ffc0fd51ed0434d014732220b303c404cc71e28b7c730598ccafc7861a7829` |
+
+Reproduce the identity and declarations with the extraction procedure above.
+The template sets the owning Button's `IsTabStop=False` and `Anchor=None`.
+Its Grid declares horizontal Center and vertical Top alignment and holds
+these controls in order.
+
+| Control | Size | Local properties |
+| --- | --- | --- |
+| `IconControl_Icon` | 32 by 32 | `IconDatas=0`, `IsHitTestVisible=False` |
+| `Label_HoverEffect` | 32 by 32 | `SqwtStyle=LAB_basis_iconHoverEffect`, `IsTabStop=True` |
+
+These declarations distinguish the icon image and hover label. Effective
+hit geometry and recipient depend on the native consumers.
+
 ## Boundary
 
 Effective style resolution, native template construction, FontStretch
