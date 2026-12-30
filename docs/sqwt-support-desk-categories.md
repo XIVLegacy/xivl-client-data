@@ -46,3 +46,25 @@ binding reads `Content` from its templated parent.
 The declarations establish the initial category owner and rows. They
 leave the populated labels, effective focus and support submission to
 their runtime consumers.
+
+## HD message fields
+
+The HD form also imports `widget/SupportDeskWidget.tpl`. The installed
+container is 2037 bytes with SHA-256
+`d5f0cf2a64849373d100bcbf1803d8000ce9e19e23091565718aef76b70c254f`.
+Its decoded XML is 2029 bytes with SHA-256
+`2d86ead15afbddb4725f305346b73f27843216a23f87b1d915f261a564d8fe5a`.
+
+`TextBox_Header` and `TextBox_Content` both select
+`ControlTemplate_TextBox` and `TEB_basis_input`. Their width is 536 and
+both omit a local text value. The header declares `MaxLength=96b`.
+The content field is 198 high and declares `MaxLength=1800b`, `Wrap`,
+`AcceptsReturn=True`, `AcceptsTab=True` and `AutoWordSelection=True`.
+It disables the horizontal scrollbar and sets the vertical scrollbar
+to `Auto`.
+
+The selected TextBox template has one empty `ContentPresenter`. Its
+single `LostFocus` event action requests `UILuaCommands.LostFocus`
+without an explicit target or parameter. These declarations describe
+initial inputs and the named event. They leave the live focus and
+submission paths to their consumers.
