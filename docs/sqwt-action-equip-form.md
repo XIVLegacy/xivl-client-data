@@ -85,8 +85,11 @@ argument. Both English rows of `xtx/_text_ui` contain a `0x28` sheet token
 naming `xtx/text_paramName`, with row operand `0xE8` applied to argument
 index 1 and literal logical field 1. Use the English block inputs pinned
 in [Parley ability text labels](parley-ability-text-labels.md#selected-english-labels-and-help-wording)
-and inspect logical field 1 in the two rows above. Keep the decoded strings
-private.
+and inspect logical field 1 in the two rows above. Each decoded cell is
+27 bytes with SHA-256
+`23a36345eb29ededa70ff206ac6cff5b05bd4c6ac65069894494913fe5ebf705`.
+A lossless rich-string parse and re-encode preserves that digest. Keep the
+decoded strings private.
 
 The English client-mode definition of `xtx/text_paramName` is definition
 ordinal 1. Its physical columns are both `str`, with logical fields 1 and 5.
