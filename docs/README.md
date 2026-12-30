@@ -151,6 +151,7 @@ evidence, derived findings, and repository policy.
 - [Console icon tray window declarations](sqwt-console-icon-tray-window.md)
 - [ActionGauge cast progress declarations](sqwt-action-gauge-structure.md)
 - [Action Equip selector declarations](sqwt-action-equip-form.md)
+- [Support Desk category row declarations](sqwt-support-desk-categories.md)
 - [Mining and felling power gauge sweep declarations](sqwt-gathering-power-gauge-sweeps.md)
 - [Consumable quality adjustment column](consumable-quality-adjustment.md)
 
